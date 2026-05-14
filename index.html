@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>キャリア診断アンケート - 10問で深掘り</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: #f8f7f4;
+      color: #1a1a1a;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 2rem 0;
+    }
+    
+    h1 {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .progress-container {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 0.5px solid #e0ddd5;
+    }
+    
+    .progress-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #999;
+      margin-bottom: 8px;
+    }
+    
+    .progress-bar {
+      height: 6px;
+      background: #f0ede5;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: #378add;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    
+    .progress-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: #999;
+      text-align: right;
+    }
+    
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .question-block {
+      background: white;
+      border: 0.5px solid #e0ddd5;
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    
+    .question-block h3 {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    
+    input[type="radio"],
+    input[type="checkbox"] {
+      cursor: pointer;
+      accent-color: #378add;
+    }
+    
+    .text-input-wrapper {
+      margin-top: 8px;
+    }
+    
+    .text-input-label {
+      font-size: 15px;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 6px;
+    }
+    
+    input[type="text"],
+    input[type="range"] {
+      width: 100%;
+      padding: 8px 12px;
+      border: 0.5px solid #e0ddd5;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    
+    input[type="range"] {
+      padding: 0;
+      height: 36px;
+    }
+    
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+    
+    .slider-container input {
+      flex: 1;
+    }
+    
+    #q10-value {
+      font-size: 16px;
+      font-weight: 500;
+      min-width: 30px;
+      text-align: center;
+    }
+    
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #999;
+    }
+    
+    button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .submit-btn {
+      background: #378add;
+      color: white;
+      margin-top: 1rem;
+      width: 100%;
+    }
+    
+    .submit-btn:hover {
+      background: #2670c8;
+    }
+    
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+    
+    #result-section {
+      display: none;
+      margin-top: 2rem;
+    }
+    
+    .result-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border: 0.5px solid #e0ddd5;
+    }
+    
+    .result-label {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    pre {
+      background: #f8f7f4;
+      border: 0.5px solid #e0ddd5;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      max-height: 400px;
+      margin: 0;
+    }
+    
+    .copy-btn {
+      width: 100%;
+      background: white;
+      color: #1a1a1a;
+      border: 0.5px solid #d3d1c7;
+      margin-top: 1rem;
+    }
+    
+    .copy-btn:hover {
+      background: #f8f7f4;
+    }
+    
+    #copy-success {
+      margin-top: 12px;
+      color: #2d7c3a;
+      font-size: 14px;
+      text-align: center;
+      display: none;
+    }
+    
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>キャリア診断アンケート</h1>
+      <p class="subtitle">10問で、今のあなたが見えてくる</p>
+    </header>
+    
+    <div class="progress-container">
+      <div class="progress-label">進捗</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-bar"></div>
+      </div>
+      <div class="progress-text"><span id="progress-count">0</span>/10</div>
+    </div>
+    
+    <form id="diagnosis-form">
+      <!-- Q1 -->
+      <div class="question-block">
+        <h3>Q1. 今の環境で一番エネルギーを奪われる原因は？</h3>
+        <div class="options">
+          <label><input type="radio" name="q1" value="仕事内容" data-question="1"> 仕事内容</label>
+          <label><input type="radio" name="q1" value="人間関係" data-question="1"> 人間関係</label>
+          <label><input type="radio" name="q1" value="裁量がない" data-question="1"> 裁量がない</label>
+          <label><input type="radio" name="q1" value="意味を感じない" data-question="1"> 意味を感じない</label>
+          <label><input type="radio" name="q1" value="評価制度" data-question="1"> 評価制度</label>
+          <label><input type="radio" name="q1" value="忙しすぎる" data-question="1"> 忙しすぎる</label>
+        </div>
+      </div>
+      
+      <!-- Q2 -->
+      <div class="question-block">
+        <h3>Q2. 今の働き方で一番「変えたい・手放したい」ことは? (複数OK)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="q2" value="労働時間・場所の縛り" data-question="2"> 労働時間・場所の縛り</label>
+          <label><input type="checkbox" name="q2" value="興味が持てない業務" data-question="2"> 興味が持てない業務</label>
+          <label><input type="checkbox" name="q2" value="気を遣う人間関係" data-question="2"> 気を遣う人間関係</label>
+          <label><input type="checkbox" name="q2" value="収入の頭打ち" data-question="2"> 収入の頭打ち</label>
+          <label><input type="checkbox" name="q2" value="スキルが身につかない焦り" data-question="2"> スキルが身につかない焦り</label>
+          <div class="text-input-wrapper">
+            <span class="text-input-label">その他</span>
+            <input type="text" name="q2-other" placeholder="自由に書いてください">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Q3 -->
+      <div class="question-block">
+        <h3>Q3. いま一番悩んでいて、相談したいテーマは?</h3>
+        <div class="options">
+          <label><input type="radio" name="q3" value="転職すべきか残るべきか" data-question="3"> 転職すべきか残るべきか</label>
+          <label><input type="radio" name="q3" value="自分の強みが分からない" data-question="3"> 自分の強みが分からない</label>
+          <label><input type="radio" name="q3" value="副業・独立に踏み出したい" data-question="3"> 副業・独立に踏み出したい</label>
+          <label><input type="radio" name="q3" value="やりたいことが見つからない" data-question="3"> やりたいことが見つからない</label>
+          <label><input type="radio" name="q3" value="今後のキャリアパス設計" data-question="3"> 今後のキャリアパス設計</label>
+          <div class="text-input-wrapper">
+            <span class="text-input-label">その他</span>
+            <input type="text" name="q3-other" placeholder="具体的に書いてください">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Q4 -->
+      <div class="question-block">
+        <h3>Q4. 時間を忘れて没頭しやすい作業は? (最大3つ)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="q4" value="データ・情報の分析整理" data-question="4" data-max="3"> データ・情報の分析整理</label>
+          <label><input type="checkbox" name="q4" value="新しいアイデアや企画を練る" data-question="4" data-max="3"> 新しいアイデアや企画を練る</label>
+          <label><input type="checkbox" name="q4" value="人と深く対話・相談に乗る" data-question="4" data-max="3"> 人と深く対話・相談に乗る</label>
+          <label><input type="checkbox" name="q4" value="黙々と資料や文章を作る" data-question="4" data-max="3"> 黙々と資料や文章を作る</label>
+          <label><input type="checkbox" name="q4" value="チームの進行管理・調整" data-question="4" data-max="3"> チームの進行管理・調整</label>
+          <label><input type="checkbox" name="q4" value="デザインや形を作る" data-question="4" data-max="3"> デザインや形を作る</label>
+          <label><input type="checkbox" name="q4" value="どれも当てはまらない・思いつかない" data-question="4" data-max="3"> どれも当てはまらない・思いつかない</label>
+        </div>
+      </div>
+      
+      <!-- Q5 -->
+      <div class="question-block">
+        <h3>Q5. 逆に、心がすり減る・疲弊する瞬間は? (最大3つ)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="q5" value="意味のないルーティン作業" data-question="5" data-max="3"> 意味のないルーティン作業</label>
+          <label><input type="checkbox" name="q5" value="終わりの見えない調整・根回し" data-question="5" data-max="3"> 終わりの見えない調整・根回し</label>
+          <label><input type="checkbox" name="q5" value="常に監視・管理されている状態" data-question="5" data-max="3"> 常に監視・管理されている状態</label>
+          <label><input type="checkbox" name="q5" value="顔色をうかがうコミュニケーション" data-question="5" data-max="3"> 顔色をうかがうコミュニケーション</label>
+          <label><input type="checkbox" name="q5" value="スピード最優先の仕事" data-question="5" data-max="3"> スピード最優先の仕事</label>
+          <label><input type="checkbox" name="q5" value="突発的なトラブル対応" data-question="5" data-max="3"> 突発的なトラブル対応</label>
+          <label><input type="checkbox" name="q5" value="どれも当てはまらない・思いつかない" data-question="5" data-max="3"> どれも当てはまらない・思いつかない</label>
+        </div>
+      </div>
+      
+      <!-- Q6 -->
+      <div class="question-block">
+        <h3>Q6. 「これをやっている時の自分が好き」と思える状態は? (1〜2つ)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="q6" value="誰かの課題を解決した時" data-question="6" data-max="2"> 誰かの課題を解決した時</label>
+          <label><input type="checkbox" name="q6" value="自分のアイデアが形になった時" data-question="6" data-max="2"> 自分のアイデアが形になった時</label>
+          <label><input type="checkbox" name="q6" value="難しいことを理解・整理できた時" data-question="6" data-max="2"> 難しいことを理解・整理できた時</label>
+          <label><input type="checkbox" name="q6" value="自分のペースで美しく仕上げた時" data-question="6" data-max="2"> 自分のペースで美しく仕上げた時</label>
+          <label><input type="checkbox" name="q6" value="新しい知識を吸収している時" data-question="6" data-max="2"> 新しい知識を吸収している時</label>
+          <label><input type="checkbox" name="q6" value="特に思いつかない" data-question="6" data-max="2"> 特に思いつかない</label>
+        </div>
+      </div>
+      
+      <!-- Q7 -->
+      <div class="question-block">
+        <h3>Q7. 他の人より苦にならず早くできることは? (複数OK)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="q7" value="複雑な情報を分かりやすくまとめる" data-question="7"> 複雑な情報を分かりやすくまとめる</label>
+          <label><input type="checkbox" name="q7" value="場の空気を読んで先回りする" data-question="7"> 場の空気を読んで先回りする</label>
+          <label><input type="checkbox" name="q7" value="細かい違和感に気づく" data-question="7"> 細かい違和感に気づく</label>
+          <label><input type="checkbox" name="q7" value="初対面の人とすぐ打ち解ける" data-question="7"> 初対面の人とすぐ打ち解ける</label>
+          <label><input type="checkbox" name="q7" value="一つのことを深く調べ上げる" data-question="7"> 一つのことを深く調べ上げる</label>
+          <label><input type="checkbox" name="q7" value="計画を立てて段取りよく進める" data-question="7"> 計画を立てて段取りよく進める</label>
+          <label><input type="checkbox" name="q7" value="どれも当てはまらない・思いつかない" data-question="7"> どれも当てはまらない・思いつかない</label>
+        </div>
+      </div>
+      
+      <!-- Q8 -->
+      <div class="question-block">
+        <h3>Q8. もし制約がゼロなら、本当はやってみたいことは? (複数OK)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="q8" value="独立・起業・フリーランス" data-question="8"> 独立・起業・フリーランス</label>
+          <label><input type="checkbox" name="q8" value="全く違う業界・職種への挑戦" data-question="8"> 全く違う業界・職種への挑戦</label>
+          <label><input type="checkbox" name="q8" value="自分の経験や知識の発信" data-question="8"> 自分の経験や知識の発信</label>
+          <label><input type="checkbox" name="q8" value="場所に縛られない働き方(海外など)" data-question="8"> 場所に縛られない働き方(海外など)</label>
+          <label><input type="checkbox" name="q8" value="モノづくり・創作活動" data-question="8"> モノづくり・創作活動</label>
+          <label><input type="checkbox" name="q8" value="今は特に思いつかない" data-question="8"> 今は特に思いつかない</label>
+        </div>
+      </div>
+      
+      <!-- Q9 -->
+      <div class="question-block">
+        <h3>Q9. 5〜10年後、「絶対にこうはなりたくない」状態は? (複数OK)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="q9" value="自分の名前で勝負しない人生" data-question="9"> 自分の名前で勝負しない人生</label>
+          <label><input type="checkbox" name="q9" value="組織に振り回される働き方" data-question="9"> 組織に振り回される働き方</label>
+          <label><input type="checkbox" name="q9" value="お金の不安が消えない状態" data-question="9"> お金の不安が消えない状態</label>
+          <label><input type="checkbox" name="q9" value="やりがいがない仕事を続ける" data-question="9"> やりがいがない仕事を続ける</label>
+          <label><input type="checkbox" name="q9" value="心身の健康を損なっている" data-question="9"> 心身の健康を損なっている</label>
+          <label><input type="checkbox" name="q9" value="大切な人と疎遠になる" data-question="9"> 大切な人と疎遠になる</label>
+          <label><input type="checkbox" name="q9" value="同じ場所・役割に留まる" data-question="9"> 同じ場所・役割に留まる</label>
+          <label><input type="checkbox" name="q9" value="本音を言えないまま年を取る" data-question="9"> 本音を言えないまま年を取る</label>
+          <label><input type="checkbox" name="q9" value="周りに合わせるだけの人生" data-question="9"> 周りに合わせるだけの人生</label>
+          <div class="text-input-wrapper">
+            <span class="text-input-label">その他</span>
+            <input type="text" name="q9-other" placeholder="自由に書いてください">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Q10 -->
+      <div class="question-block">
+        <h3>Q10. キャリアで変化やリスクを受け入れる意欲は?</h3>
+        <div class="slider-container">
+          <input type="range" name="q10" id="q10-slider" min="1" max="10" value="5" data-question="10">
+          <span id="q10-value">5</span>
+        </div>
+        <div class="slider-labels">
+          <span>今の安定を最優先</span>
+          <span>積極的に挑戦したい</span>
+        </div>
+      </div>
+      
+      <button type="button" class="submit-btn" id="submit-btn">結果をLINEチャットでSoul Career Labにシェアする</button>
+    </form>
+    
+    <div id="result-section">
+      <div class="result-card">
+        <div class="result-label">📋 あなたの回答内容（JSON形式）</div>
+        <p style="font-size: 13px; color: #999; margin-bottom: 12px;">下のボタンでコピーして、LINEチャットに貼り付けてください</p>
+        <pre id="json-output"></pre>
+      </div>
+      <button class="copy-btn" id="copy-btn">JSONをコピー</button>
+      <div id="copy-success">✓ コピーしました</div>
+    </div>
+  </div>
+  
+  <script>
+    const form = document.getElementById('diagnosis-form');
+    const resultSection = document.getElementById('result-section');
+    const jsonOutput = document.getElementById('json-output');
+    const copyBtn = document.getElementById('copy-btn');
+    const progressBar = document.getElementById('progress-bar');
+    const progressCount = document.getElementById('progress-count');
+    const copySuccess = document.getElementById('copy-success');
+    
+    function updateProgress() {
+      const uniqueQuestions = new Set();
+      
+      // Check all answered questions
+      document.querySelectorAll('input[type="radio"]:checked[data-question]').forEach(input => {
+        uniqueQuestions.add(input.dataset.question);
+      });
+      
+      document.querySelectorAll('input[type="checkbox"]:checked[data-question]').forEach(input => {
+        uniqueQuestions.add(input.dataset.question);
+      });
+      
+      // Q10 always counts if it's changed from default
+      const q10 = document.querySelector('input[name="q10"]');
+      if (q10) uniqueQuestions.add('10');
+      
+      const answered = uniqueQuestions.size;
+      const percent = (answered / 10) * 100;
+      
+      progressBar.style.width = percent + '%';
+      progressCount.textContent = answered;
+    }
+    
+    // Event listeners for progress updates
+    document.querySelectorAll('input[type="radio"], input[type="checkbox"], input[type="range"]').forEach(input => {
+      input.addEventListener('change', updateProgress);
+      input.addEventListener('input', updateProgress);
+    });
+    
+    // Q10 slider value display
+    document.getElementById('q10-slider').addEventListener('input', (e) => {
+      document.getElementById('q10-value').textContent = e.target.value;
+    });
+    
+    // Limit checkboxes with max constraint
+    document.querySelectorAll('input[type="checkbox"][data-max]').forEach(checkbox => {
+      checkbox.addEventListener('change', (e) => {
+        const maxAllowed = parseInt(e.target.dataset.max);
+        const name = e.target.name;
+        const checked = document.querySelectorAll(`input[name="${name}"]:checked`).length;
+        
+        if (checked > maxAllowed) {
+          e.target.checked = false;
+        }
+      });
+    });
+    
+    // Collect form data
+    function collectAnswers() {
+      const data = {
+        timestamp: new Date().toISOString(),
+        answers: {}
+      };
+      
+      // Q1
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      data.answers.q1 = q1 ? q1.value : null;
+      
+      // Q2
+      const q2Selected = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value);
+      const q2Other = document.querySelector('input[name="q2-other"]').value;
+      data.answers.q2 = q2Selected.length > 0 ? q2Selected : [];
+      if (q2Other) data.answers.q2_other = q2Other;
+      
+      // Q3
+      const q3 = document.querySelector('input[name="q3"]:checked');
+      const q3Other = document.querySelector('input[name="q3-other"]').value;
+      data.answers.q3 = q3 ? q3.value : null;
+      if (q3Other) data.answers.q3_other = q3Other;
+      
+      // Q4
+      const q4 = Array.from(document.querySelectorAll('input[name="q4"]:checked')).map(el => el.value);
+      data.answers.q4 = q4.length > 0 ? q4 : [];
+      
+      // Q5
+      const q5 = Array.from(document.querySelectorAll('input[name="q5"]:checked')).map(el => el.value);
+      data.answers.q5 = q5.length > 0 ? q5 : [];
+      
+      // Q6
+      const q6 = Array.from(document.querySelectorAll('input[name="q6"]:checked')).map(el => el.value);
+      data.answers.q6 = q6.length > 0 ? q6 : [];
+      
+      // Q7
+      const q7 = Array.from(document.querySelectorAll('input[name="q7"]:checked')).map(el => el.value);
+      data.answers.q7 = q7.length > 0 ? q7 : [];
+      
+      // Q8
+      const q8 = Array.from(document.querySelectorAll('input[name="q8"]:checked')).map(el => el.value);
+      data.answers.q8 = q8.length > 0 ? q8 : [];
+      
+      // Q9
+      const q9 = Array.from(document.querySelectorAll('input[name="q9"]:checked')).map(el => el.value);
+      const q9Other = document.querySelector('input[name="q9-other"]').value;
+      data.answers.q9 = q9.length > 0 ? q9 : [];
+      if (q9Other) data.answers.q9_other = q9Other;
+      
+      // Q10
+      const q10 = document.querySelector('input[name="q10"]').value;
+      data.answers.q10 = parseInt(q10);
+      
+      return data;
+    }
+    
+    // Submit button - LINE share
+    document.getElementById('submit-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      
+      const data = collectAnswers();
+      const jsonStr = JSON.stringify(data, null, 2);
+      
+      // Display JSON first
+      jsonOutput.textContent = jsonStr;
+      form.style.display = 'none';
+      resultSection.style.display = 'block';
+      window.scrollTo(0, 0);
+    });
+    
+    // Copy button
+    copyBtn.addEventListener('click', () => {
+      const jsonStr = jsonOutput.textContent;
+      navigator.clipboard.writeText(jsonStr).then(() => {
+        copySuccess.style.display = 'block';
+        setTimeout(() => {
+          copySuccess.style.display = 'none';
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
